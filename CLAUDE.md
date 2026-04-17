@@ -6,6 +6,8 @@ Bluetooth A2DP audio sink/relay for Linux. Turns a machine into a BT speaker tha
 
 - `bt-setup.sh` — One-time install & config. Run as root. Detects package manager (apt/dnf/pacman/zypper), installs BlueZ + PipeWire (PulseAudio fallback), writes `/etc/bluetooth/main.conf` with device class 0x200414 (Loudspeaker).
 - `bt-sink.py` — Runtime daemon. D-Bus pairing agent with terminal confirmation, adapter management, audio routing. ~130 lines, no pip deps.
+- `README.md` — Project documentation.
+- `LICENSE` — AGPL-3.0.
 
 ## Usage
 
