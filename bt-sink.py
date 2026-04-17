@@ -73,11 +73,11 @@ def stop_relay():
 # ── Connection handler ──────────────────────────────────────────────
 def on_change(iface, changed, _inv, path=None):
     if iface != B+".Device1" or "Connected" not in changed: return
+    addr = str(dbus.Interface(bus.get_object(B, path), P).Get(B+".Device1","Address"))
+    if relay_mac and addr.upper() == relay_mac.upper(): return
     if changed["Connected"]:
         print(f"\n  + {dev_name(path)}")
         if relay_mac:
-            addr = str(dbus.Interface(bus.get_object(B, path), P).Get(B+".Device1","Address"))
-            # connect relay target
             om = dbus.Interface(bus.get_object(B, "/"), "org.freedesktop.DBus.ObjectManager")
             for p, i in om.GetManagedObjects().items():
                 if B+".Device1" in i and str(i[B+".Device1"].get("Address","")) == relay_mac:
